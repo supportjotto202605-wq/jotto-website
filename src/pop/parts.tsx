@@ -240,7 +240,7 @@ export function PageHero({ crumbs, lines, label, children }: { crumbs: Crumb[]; 
           ))}
         </ol>
       </nav>
-      <h1 className="ph-t en">
+      <p className="ph-t en">
         {lines.map((l, i) => (
           <span key={l} className={`hl d${i + 1}`}>
             <span>
@@ -249,15 +249,15 @@ export function PageHero({ crumbs, lines, label, children }: { crumbs: Crumb[]; 
             </span>
           </span>
         ))}
-      </h1>
-      <p className="ph-j fd" style={{ animationDelay: ".55s" }}>
+      </p>
+      <h1 className="ph-j fd" style={{ animationDelay: ".55s" }}>
         <i data-a="" data-ay="1.12">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <use href="#jbugw" />
           </svg>
         </i>
         {label}
-      </p>
+      </h1>
     </section>
   );
 }

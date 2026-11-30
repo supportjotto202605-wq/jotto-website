@@ -1,21 +1,68 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { flow, options, plans, terms } from "@/data/webPlans";
+import { faqs, flow, options, plans, terms } from "@/data/webPlans";
 import { Arw, PageHero, SecHead, Shell } from "@/pop/parts";
 import WebOrderBody from "@/pop/WebOrderBody";
 
+const description =
+  "打ち合わせ不要、ヒアリングシートに書くだけのホームページ制作。月額費用なしの売り切りで、1ページ4万円から。個人事業主・小さな会社・お店向けに、スマホ対応とお問い合わせフォームつきで全国対応します。";
+
 export const metadata: Metadata = {
-  title: "ホームページ制作",
-  description:
-    "株式会社Jottoのホームページ制作。打ち合わせ不要、ヒアリングシートに記入するだけ。月額費用のかからない売り切りで、4万円から承ります。",
+  title: "ホームページ制作｜打ち合わせ不要・月額費用なしの売り切り4万円から",
+  description,
   alternates: { canonical: "/web-production" },
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    url: "https://jotto.co.jp/web-production",
+    siteName: "株式会社Jotto",
+    title: "ホームページ制作｜打ち合わせ不要・売り切り4万円から",
+    description,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "株式会社Jotto" }],
+  },
 };
+
+/* 検索エンジン向けの構造化データ(サービス内容と料金・よくあるご質問・パンくず) */
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "ホームページ制作",
+    serviceType: "ホームページ制作",
+    description,
+    url: "https://jotto.co.jp/web-production",
+    areaServed: { "@type": "Country", name: "日本" },
+    provider: { "@type": "Organization", name: "株式会社Jotto", url: "https://jotto.co.jp" },
+    offers: plans.map((p) => ({
+      "@type": "Offer",
+      name: `${p.name}プラン`,
+      description: p.items.join("、"),
+      price: Number(p.price) * 10000,
+      priceCurrency: "JPY",
+      url: "https://jotto.co.jp/web-production#plans",
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "トップ", item: "https://jotto.co.jp" },
+      { "@type": "ListItem", position: 2, name: "ホームページ制作", item: "https://jotto.co.jp/web-production" },
+    ],
+  },
+];
 
 const points = ["打ち合わせ不要。シートに書くだけ", "売り切り。月額費用はかかりません", "やり取りはメール・LINEの文章だけ", "全プラン、スマホ対応とフォームつき"];
 
 export default function Page() {
   return (
     <Shell kind="lower">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero crumbs={[{ href: "/", label: "トップ" }, { label: "ホームページ制作" }]} lines={["Web", "Production"]} label="ホームページ制作" />
 
       <section className="blk lt" data-th="l">
@@ -29,7 +76,7 @@ export default function Page() {
               ホームページができる。
             </h2>
             <p className="bd up" style={{ "--d": ".12s" } as CSSProperties}>
-              打ち合わせの時間を取らずに、ホームページを作れるサービスです。ヒアリングシートにご希望を記入していただき、その内容をもとに制作します。打ち合わせをしない分、費用を抑えてお届けします。
+              個人事業主の方や、小さな会社・お店のための、格安のホームページ制作サービスです。ヒアリングシートにご希望を記入していただき、その内容をもとに制作します。打ち合わせをしない分、費用を抑えて、月額費用なしの売り切りでお届けします。全国からご依頼いただけます。
             </p>
             <div className="btns up" style={{ "--d": ".24s" } as CSSProperties}>
               <a className="btn" href="#apply">
@@ -148,6 +195,18 @@ export default function Page() {
               <i className="nd" data-a="" data-lit="" />
               <dt>{r.label}</dt>
               <dd>{r.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <h2 className="wsub io" id="faq">
+          <span className="up">よくあるご質問</span>
+        </h2>
+        <dl className="ovl io">
+          {faqs.map((f, k) => (
+            <div key={f.q} className="ov tm fq up" data-lt="" style={{ "--d": `${Math.min(k, 5) * 0.05}s` } as CSSProperties}>
+              <i className="nd" data-a="" data-lit="" />
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
             </div>
           ))}
         </dl>
