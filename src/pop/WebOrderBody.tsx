@@ -80,7 +80,7 @@ export default function WebOrderBody() {
                   <Opt />
                 </p>
                 <div className="chips">
-                  {["ロゴ制作", "文章の作成", "ページの追加", "ドメインの取得・設定", "メールアドレスの開設", "動きの演出", "特急対応"].map((c) => (
+                  {["ロゴ制作", "文章の作成", "ページの追加", "ドメインの取得・設定", "メールアドレスの開設", "お引っ越しの手続き代行", "特急対応"].map((c) => (
                     <button key={c} type="button" data-act="chip">
                       {c}
                     </button>
